@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagen API Demo</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Imagen Image Generation</h1>
+        <p>Enter a descriptive prompt to generate images using Google's Imagen model.</p>
+        <div class="prompt-container">
+            <textarea id="prompt-input" placeholder="e.g., A photo of a cat wearing a small wizard hat." aria-label="Image generation prompt"></textarea>
+            <div class="controls-bar">
+                <div class="setting">
+                    <label for="aspect-ratio-select">Aspect Ratio:</label>
+                    <select id="aspect-ratio-select" aria-label="Select image aspect ratio">
+                        <option value="1:1" selected>1:1 (Square)</option>
+                        <option value="3:4">3:4 (Portrait)</option>
+                        <option value="4:3">4:3 (Landscape)</option>
+                        <option value="16:9">16:9 (Widescreen)</option>
+                        <option value="9:16">9:16 (Tall)</option>
+                    </select>
+                </div>
+                <button id="generate-button">Generate Images</button>
+            </div>
+        </div>
+    </div>
+    <div id="image-gallery" aria-live="polite">
+        <div id="loading-spinner" class="hidden" role="status" aria-label="Loading images"></div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div id="fullscreen-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <span class="close-button" role="button" aria-label="Close full-screen image view">&times;</span>
+        <span class="nav-arrow prev" id="prev-button" role="button" aria-label="Previous image">&#10094;</span>
+        <img class="modal-content" id="fullscreen-image" alt="Full-screen view of generated image">
+        <span class="nav-arrow next" id="next-button" role="button" aria-label="Next image">&#10095;</span>
+    </div>
+
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
